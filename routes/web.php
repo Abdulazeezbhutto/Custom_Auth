@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
-use App\Http\Middleware\UserAuth;
+use App\Http\Middleware\logincheck;
 
 Route::get('/', function () {
     return view('welcome');
@@ -26,12 +26,7 @@ Route::get('/register', function () {
 
 // dashboard -----------------------------------------------------
 
-// Route::get('/dashboard', function () {
-//     return view('userdashboard');
-// });
-
-Route::get('/dashboard', [UserController::class, 'dashboard']);
-
+Route::get('/dashboard', [UserController::class, 'dashboard'])->middleware(logincheck::class);
 Route::post("/login",[LoginController::class, "login"]);
 Route::post('/register',[RegisterController::class, "register"]);
 Route::get("/logout",[LoginController::class, "logout"]);

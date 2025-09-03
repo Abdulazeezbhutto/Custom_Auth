@@ -45,14 +45,14 @@
                 <a href="#">Profile</a>
                 <a href="#">Settings</a>
                 <a href="#">Messages</a>
-                <a href="#">Logout</a>
+                <a href="logout">Logout</a>
             </div>
         </nav>
 
         <!-- Main Content -->
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 content">
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-3 mb-4 border-bottom">
-                <h1 class="h2">Welcome, {{ Auth::user()->first_name ?? 'User' }}</h1>
+                <h1 class="h2">Welcome, {{ session('user')->first_name ?? 'User' }}</h1>
                 <a href="logout" class="btn btn-danger">Logout</a>
             </div>
 
